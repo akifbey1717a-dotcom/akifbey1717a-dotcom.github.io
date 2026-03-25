@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edebiyat Dünyası</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1208;
+    --cream: #f5efe3;
+    --parchment: #e8ddc8;
+    --gold: #b8933f;
+    --gold-light: #d4a84b;
+    --rust: #8b3a2a;
+    --sage: #5a6e4a;
+    --shadow: rgba(26,18,8,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  header {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 60px 40px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 60px, rgba(184,147,63,0.04) 60px, rgba(184,147,63,0.04) 61px);
+  }
+
+  .site-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--gold-light);
+    position: relative;
+  }
+
+  .site-subtitle {
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--parchment);
+    opacity: 0.8;
+    margin-top: 10px;
+  }
+
+  .ornament {
+    display: block;
+    margin: 20px auto 0;
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  nav {
+    background: var(--parchment);
+    border-bottom: 2px solid var(--gold);
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px var(--shadow);
+  }
+
+  nav a {
+    text-decoration: none;
+    color: var(--ink);
+    padding: 16px 22px;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    transition: all 0.25s;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+  }
+
+  nav a:hover, nav a.active {
+    color: var(--rust);
+    border-bottom-color: var(--rust);
+    background: rgba(139,58,42,0.06);
+  }
+
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 50px 24px 80px;
+  }
+
+  section { display: none; animation: fadeIn 0.5s ease both; }
+  section.active { display: block; }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    margin-bottom: 40px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--gold);
+  }
+
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--rust);
+  }
+
+  .section-header span {
+    font-style: italic;
+    color: var(--gold);
+    font-size: 1rem;
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 28px;
+  }
+
+  .card {
+    background: white;
+    border: 1px solid var(--parchment);
+    border-radius: 2px;
+    padding: 32px 28px;
+    box-shadow: 4px 4px 0 var(--parchment);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--gold);
+  }
+
+  .card:hover {
+    transform: translateY(-3px) translateX(-2px);
+    box-shadow: 6px 6px 0 var(--gold);
+  }
+
+  .card-tag {
+    display: inline-block;
+    background: var(--ink);
+    color: var(--gold-light);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    margin-bottom: 14px;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: var(--ink);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+
+  .card p { font-size: 0.95rem; color: #4a3f2f; line-height: 1.65; }
+  .card .meta { margin-top: 14px; font-style: italic; font-size: 0.88rem; color: var(--gold); }
+
+  .poem-card {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 48px 40px;
+    margin-bottom: 30px;
+    position: relative;
+    border-radius: 2px;
+  }
+
+  .poem-card::after {
+    content: '"';
+    position: absolute;
+    top: 10px; right: 24px;
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem;
+    color: var(--gold);
+    opacity: 0.15;
+    line-height: 1;
+  }
+
+  .poem-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--gold-light);
+    margin-bottom: 4px;
+  }
+
+  .poem-card .poem-author {
+    font-style: italic;
+    color: var(--parchment);
+    opacity: 0.7;
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+  }
+
+  .poem-card pre {
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 1.05rem;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    color: var(--parchment);
+    position: relative;
+    z-index: 1;
+  }
+
+  .akım-block {
+    background: white;
+    border-left: 5px solid var(--sage);
+    padding: 30px 32px;
+    margin-bottom: 24px;
+    box-shadow: 2px 2px 8px var(--shadow);
+  }
+
+  .akım-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--sage);
+    margin-bottom: 6px;
+  }
+
+  .akım-block .yil {
+    font-size: 0.82rem;
+    color: var(--gold);
+    font-style: italic;
+    margin-bottom: 12px;
+  }
+
+  .hero {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 60px 48px;
+    margin-bottom: 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border-radius: 2px;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 60% 40%, rgba(184,147,63,0.12), transparent 70%);
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-style: italic;
+    color: var(--gold-light);
+    position: relative;
+    margin-bottom: 16px;
+  }
+
+  .hero p {
+    max-width: 600px;
+    margin: 0 auto;
+    opacity: 0.85;
+    font-size: 1.05rem;
+    position: relative;
+  }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+  footer {
+    text-align: center;
+    padding: 30px;
+    background: var(--ink);
+    color: var(--parchment);
+    font-style: italic;
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 600px) {
+    nav a { padding: 12px 10px; font-size: 0.78rem; }
+    .card-grid { grid-template-columns: 1fr; }
+    .poem-card { padding: 32px 24px; }
+    header { padding: 40px 20px 36px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1 class="site-title">Edebiyat Dünyası</h1>
+  <p class="site-subtitle">Türk ve Dünya Edebiyatına Yolculuk</p>
+  <span class="ornament"></span>
+</header>
+
+<nav>
+  <a class="active" onclick="showSection('anasayfa',this)">Anasayfa</a>
+  <a onclick="showSection('yazarlar',this)">Yazar Biyografileri</a>
+  <a onclick="showSection('siirler',this)">Şiir &amp; Hikaye</a>
+  <a onclick="showSection('inceleme',this)">Kitap İncelemeleri</a>
+  <a onclick="showSection('akimlar',this)">Edebiyat Akımları</a>
+</nav>
+
+<main>
+
+  <!-- ANASAYFA -->
+  <section id="anasayfa" class="active">
+    <div class="hero">
+      <h1>"Bir kitap bin dost demektir."</h1>
+      <p>Yazar biyografileri, şiir örnekleri, kitap incelemeleri ve edebiyat akımlarını keşfet.</p>
+    </div>
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-tag">Öne Çıkan Yazar</span>
+        <h3>Nazım Hikmet Ran</h3>
+        <p>Modern Türk şiirinin öncüsü. Serbest vezri Türkçeye kazandırdı.</p>
+        <p class="meta">1902–1963</p>
+      </div>
+      <div class="card">
+        <span class="card-tag">Haftanın Şiiri</span>
+        <h3>En güzel deniz...</h3>
+        <p>"En güzel deniz: henüz gidilmemiş olanıdır. En güzel çocuk: henüz büyümedi."</p>
+        <p class="meta">— Nazım Hikmet</p>
+      </div>
+      <div class="card">
+        <span class="card-tag">Önerilen Kitap</span>
+        <h3>İnce Memed</h3>
+        <p>Yaşar Kemal'in başyapıtı. Anadolu'nun destansı sesi.</p>
+        <p class="meta">Yaşar Kemal · 1955</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- YAZARLAR -->
+  <section id="yazarlar">
+    <div class="section-header">
+      <h2>Yazar Biyografileri</h2>
+      <span>Türk Edebiyatının Büyük İsimleri</span>
+    </div>
+    <div class="card-grid">
+
+      <div class="card">
+        <span class="card-tag">Şair</span>
+        <h3>Nazım Hikmet Ran</h3>
+        <p>1902'de Selanik'te doğdu. Serbest vezni Türk şiirine kazandırdı. Toplumsal temaları lirik bir dille işledi. Hapis yıllarında bile yazmayı bırakmadı. Eserleri 50'den fazla dile çevrildi.</p>
+        <p class="meta">1902–1963 · Toplumcu Gerçekçilik</p>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">Romancı</span>
+        <h3>Yaşar Kemal</h3>
+        <p>Adana doğumlu yazar, Anadolu insanının yaşamını ve mücadelesini eserlerinde ustaca yansıttı. Nobel Edebiyat Ödülü'ne defalarca aday gösterildi. İnce Memed serisi en bilinen yapıtıdır.</p>
+        <p class="meta">1923–2015 · Toplumcu Realizm</p>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">Romancı</span>
+        <h3>Orhan Pamuk</h3>
+        <p>2006 Nobel Edebiyat Ödülü sahibi. İstanbul'u ve kimlik meselesini postmodern bir anlatıyla dünya edebiyatına taşıdı. Kar, Benim Adım Kırmızı eserleri küresel ölçekte okunur.</p>
+        <p class="meta">1952– · Postmodern Edebiyat</p>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">Şair</span>
+        <h3>Cahit Sıtkı Tarancı</h3>
+        <p>Ölüm ve yaşam temalarını işlediği şiirleriyle tanınır. "Otuz Beş Yaş" şiiriyle Türk edebiyatına kazındı. Diyarbakır doğumlu şair, lirik şiirin en güçlü kalemlerinden biridir.</p>
+        <p class="meta">1910–1956 · Garip Hareketi</p>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">Şair</span>
+        <h3>Orhan Veli Kanık</h3>
+        <p>Garip hareketinin öncüsü. Kalıpları yıkarak sokaktaki insanı şiirin öznesi yaptı. Kısa ama çok etkili bir hayat sürdü; 36 yaşında hayatını kaybetti.</p>
+        <p class="meta">1914–1950 · Birinci Yeni</p>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">Romancı</span>
+        <h3>Halide Edib Adıvar</h3>
+        <p>Türk edebiyatının ilk kadın romancılarından. Milli Mücadele dönemini eserlerine yansıttı. Sinekli Bakkal ve Ateşten Gömlek en bilinen romanlarıdır. Siyaset ve eğitim alanında da öncü bir isimdir.</p>
+        <p class="meta">1884–1964 · Milli Edebiyat</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ŞİİRLER & HİKAYELER -->
+  <section id="siirler">
+    <div class="section-header">
+      <h2>Şiir &amp; Hikaye</h2>
+      <span>Seçme Edebi Metinler</span>
+    </div>
+
+    <div class="poem-card">
+      <h3>Otuz Beş Yaş (Bölüm)</h3>
+      <p class="poem-author">Cahit Sıtkı Tarancı</p>
+      <pre>Ne ziyankâr zaman ne faydalı
+Yaklaşıyor günün birinde mutlaka
+Otuz beş yaş günü, düşün artık,
+Artık inanmak lazım gittiğine.</pre>
+    </div>
+
+    <div class="poem-card">
+      <h3>Memleketimden İnsan Manzaraları (Bölüm)</h3>
+      <p class="poem-author">Nazım Hikmet</p>
+      <pre>En güzel deniz: henüz gidilmemiş olanıdır.
+En güzel çocuk: henüz büyümedi.
+En güzel günlerimiz: henüz yaşamadıklarımız.
+Ve sana söylemek istediğim en güzel söz:
+henüz söylememiş olduğum sözdür.</pre>
+    </div>
+
+    <div class="poem-card">
+      <h3>Kitabe-i Seng-i Mezar</h3>
+      <p class="poem-author">Orhan Veli Kanık</p>
+      <pre>Hiçbir şeyden çekmedi dünyada
+Nasırdan çektiği kadar.
+Ne aşk acısı tattı,
+Ne de para sıkıntısı.
+Yalnız nasırları vardı
+Ki çok acıtırdı ara sıra.</pre>
+    </div>
+
+    <div class="poem-card">
+      <h3>Kaldırımlar (Bölüm)</h3>
+      <p class="poem-author">Necip Fazıl Kısakürek</p>
+      <pre>Kaldırımlar, ıslak ve karanlık,
+Üstümde bir bulut gibi şehir.
+Kaldırımlar, çilekeş yalnızlık,
+İstanbul geçiyor, ben duruyum.</pre>
+    </div>
+
+    <div class="poem-card">
+      <h3>Denizden Uzak (Bölüm)</h3>
+      <p class="poem-author">Cemal Süreya</p>
+      <pre>Yüzünü seviyorum senin
+İnce ve uzun parmakların gibi
+Bir şey var yüzünde, anlatamam,
+Bir şey var ki anlat desen anlatamam.</pre>
+    </div>
+
+    <div class="poem-card">
+      <h3>Çoban Çeşmesi (Bölüm)</h3>
+      <p class="poem-author">Faruk Nafiz Çamlıbel</p>
+      <pre>Derinden derine ırmaklar ağlar,
+Uzaktan uzağa çoban çeşmesi;
+Ey suyun sesinden anlayan bağlar,
+Ne söyler şu dağa çoban çeşmesi?</pre>
+    </div>
+
+  </section>
+
+  <!-- KİTAP İNCELEMELERİ -->
+  <section id="inceleme">
+    <div class="section-header">
+      <h2>Kitap İncelemeleri</h2>
+      <span>Okunması Gereken Eserler</span>
+    </div>
+    <div class="card-grid">
+
+      <div class="card">
+        <span class="card-tag">Roman · ★★★★★</span>
+        <h3>İnce Memed — Yaşar Kemal</h3>
+        <p>Çukurova'nın ağalık düzenine başkaldıran genç Memed'in destansı hikayesi. Hem sosyal eleştiri hem derin bir insanlık romanı. Türk edebiyatının şaheserlerinden.</p>
+        <p class="meta">1955 · Toplumcu Gerçekçilik</p>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">Roman · ★★★★★</span>
+        <h3>Benim Adım Kırmızı — O. Pamuk</h3>
+        <p>16. yüzyıl Osmanlı İstanbul'unda bir cinayet etrafında dönen bu roman; sanat, kimlik ve Doğu-Batı çatışmasını büyüleyici bir kurguyla harmanlar.</p>
+        <p class="meta">1998 · Postmodern</p>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">Şiir Kitabı · ★★★★★</span>
+        <h3>Garip — Orhan Veli</h3>
+        <p>Türk şiirinde devrim yaratan bu kitap, kalıpları yıkarak sokaktaki insanı şiirin merkezine aldı. Sadeliği ve içtenliğiyle hâlâ taze ve etkileyici.</p>
+        <p class="meta">1941 · Birinci Yeni</p>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">Roman · ★★★★☆</span>
+        <h3>Sinekli Bakkal — Halide Edib</h3>
+        <p>İstanbul'un eski bir mahallesinde geçen bu roman; kültür çatışması, aşk ve kimlik arayışını ustalıkla işler. CHP Roman Ödülü'nü kazanmıştır.</p>
+        <p class="meta">1936 · Milli Edebiyat</p>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">Roman · ★★★★★</span>
+        <h3>Kar — Orhan Pamuk</h3>
+        <p>Kars'ta geçen bu roman; din, laiklik, kimlik ve aşkı dondurucu bir atmosferde ele alır. Pamuk'un en siyasi ve en lirik eseri olarak değerlendirilir.</p>
+        <p class="meta">2002 · Postmodern</p>
+      </div>
+
+      <div class="card">
+        <span class="card-tag">Hikaye · ★★★★★</span>
+        <h3>Kaşağı — Ömer Seyfettin</h3>
+        <p>Türk hikayeciliğinin ustasından sade dil ve güçlü kurguyla yazılmış bir başyapıt. Çocukluk, sadakat ve ihanet temalarını derin bir duyarlılıkla işler.</p>
+        <p class="meta">1918 · Milli Edebiyat</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDEBİYAT AKIMLARI -->
+  <section id="akimlar">
+    <div class="section-header">
+      <h2>Edebiyat Akımları</h2>
+      <span>Türk Edebiyatı Tarihi</span>
+    </div>
+
+    <div class="akım-block">
+      <h3>Tanzimat Edebiyatı</h3>
+      <p class="yil">1860 – 1896</p>
+      <p>Osmanlı'nın Batılılaşma sürecinde ortaya çıktı. Roman, tiyatro ve gazetecilik gibi yeni türleri edebiyatımıza taşıdı. Şinasi, Namık Kemal ve Ziya Paşa başlıca temsilcileridir. "Toplum için sanat" anlayışı hakimdir.</p>
+    </div>
+
+    <div class="akım-block" style="border-left-color: var(--rust);">
+      <h3>Servet-i Fünun (Edebiyat-ı Cedide)</h3>
+      <p class="yil">1896 – 1901</p>
+      <p>Halit Ziya Uşaklıgil önderliğinde gelişti. Fransız sembolizm ve Parnasizminden ilham aldı. Süslü dil, bireysel acı ve karamsarlık öne çıktı. "Sanat için sanat" anlayışı benimsendi.</p>
+    </div>
+
+    <div class="akım-block" style="border-left-color: #c08050;">
+      <h3>Fecr-i Ati</h3>
+      <p class="yil">1909 – 1912</p>
+      <p>Servet-i Fünun'a tepki olarak doğdu ancak ondan çok da ayrılamadı. Ahmet Haşim'in sembolist şiiri bu dönemde parladı. Kısa ömürlü ama kendine özgü bir topluluktu.</p>
+    </div>
+
+    <div class="akım-block" style="border-left-color: #4a7c59;">
+      <h3>Milli Edebiyat</h3>
+      <p class="yil">1911 – 1923</p>
+      <p>Türkçülük akımından beslendi. Sade Türkçe ve halk edebiyatı ön plana çıktı. Ömer Seyfettin'in hikayeleri ve Ziya Gökalp'in şiirleri bu dönemin öne çıkan eserleridir.</p>
+    </div>
+
+    <div class="akım-block" style="border-left-color: #7a5c9e;">
+      <h3>Garip Hareketi (Birinci Yeni)</h3>
+      <p class="yil">1941 –</p>
+      <p>Orhan Veli, Oktay Rifat ve Melih Cevdet Anday'ın kurduğu bu hareket; vezin, kafiye ve yüksek dili reddetti. Sokaktaki insanı şiirin merkezine alarak Türk şiirinde bir devrim yarattı.</p>
+    </div>
+
+    <div class="akım-block" style="border-left-color: #b05e3a;">
+      <h3>İkinci Yeni</h3>
+      <p class="yil">1950'ler –</p>
+      <p>Anlam kaygısından uzaklaşarak dilin kendisini ön plana çıkardı. Soyut imgeler ve alışılmamış söz dizimi kullandı. Turgut Uyar, Edip Cansever ve Cemal Süreya başlıca temsilcileridir.</p>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  <p>📚 Edebiyat Dünyası — Okul Projesi &nbsp;·&nbsp; Edebiyatı sevmek, dünyayı anlamaktır.</p>
+</footer>
+
+<script>
+  function showSection(id, el) {
+    document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    el.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
